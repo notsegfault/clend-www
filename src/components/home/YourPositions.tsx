@@ -169,7 +169,7 @@ export const YourPositions: FC<YourPositionProps> = ({
             <VStack align="left">
               <StatHeader>EST. TIME TO LIQUIDATION</StatHeader>
               <Text>
-                <Moment fromNow>{liquidationEstDate.toDateString()}</Moment>
+                <Moment fromNow>{liquidationEstDate}</Moment>
               </Text>
             </VStack>
             {/* <VStack align="left">

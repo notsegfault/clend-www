@@ -32,7 +32,7 @@ export function formatPercent(percentString: any, over100PercentFixed = 0) {
     return "0%";
   }
   if (Number(fixedPercent) > 0) {
-    if (Number(fixedPercent) > 100) {
+    if (Number(fixedPercent) >= 110) {
       return `${percent?.toFixed(over100PercentFixed).toLocaleString()}%`;
     }
     return `${fixedPercent}%`;
