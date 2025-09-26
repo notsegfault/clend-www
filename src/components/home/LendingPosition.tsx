@@ -103,7 +103,7 @@ export const LendingPosition = forwardRef((props: { scrollRef: any }, ref) => {
     userCollateralValueNumber &&
     userCollateralValueNumber > 0 &&
     threshold
-      ? (userTotalDebtNumber / liquidationAmount) * 100
+      ? (userTotalDebtNumber / userCollateralValueNumber) * 100
       : 0;
 
   const oneYearInSeconds = 365 * 24 * 60 * 60;
@@ -122,9 +122,9 @@ export const LendingPosition = forwardRef((props: { scrollRef: any }, ref) => {
   const liquidationEstDate = new Date(liquidationEstTimestamp * 1000);
 
   let ltvColor = "#68d391";
-  if (ltv > 70 && ltv < 90) {
+  if (ltv > 90 && ltv < 105) {
     ltvColor = "#ed8936";
-  } else if (ltv > 90) {
+  } else if (ltv > 105) {
     ltvColor = "#e53e3e";
   }
 
@@ -237,7 +237,7 @@ export const LendingPosition = forwardRef((props: { scrollRef: any }, ref) => {
                     Liquidation:
                   </Text>
                   <HStack>
-                    <Moment fromNow>{liquidationEstDate.toDateString()}</Moment>
+                    <Moment fromNow>{liquidationEstDate}</Moment>
                     <InfoTooltip>
                       An estimated liquidation target time
                     </InfoTooltip>
